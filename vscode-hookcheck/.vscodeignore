@@ -1,0 +1,6 @@
+.vscode/**
+.git/**
+node_modules/**
+*.vsix
+*.zip
+OPEN_VSX_AND_MARKETPLACE_GUIDE.md

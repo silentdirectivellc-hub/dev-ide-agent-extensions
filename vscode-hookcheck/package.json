@@ -1,0 +1,118 @@
+{
+  "name": "vscode-hookcheck",
+  "displayName": "Hookcheck — Secret, .env & Bloat Scanner",
+  "description": "Zero-dependency secret, .env leak, binary bloat, shell injection, and Docker tag diagnostics directly in the VS Code and Cursor Problems panel.",
+  "version": "1.0.0",
+  "publisher": "silentdirective",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://bm7-devplugins.pages.dev/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/silentdirectivellc-hub/dev-ide-agent-extensions.git"
+  },
+  "bugs": {
+    "url": "https://github.com/silentdirectivellc-hub/dev-ide-agent-extensions/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "security",
+    "secret-scanning",
+    "devsecops",
+    "env",
+    "linter",
+    "cursor",
+    "hookcheck",
+    "open-vsx"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "hookcheck.scanActiveFile",
+        "title": "Hookcheck: Scan Active File"
+      },
+      {
+        "command": "hookcheck.scanWorkspace",
+        "title": "Hookcheck: Scan Workspace"
+      },
+      {
+        "command": "hookcheck.clearDiagnostics",
+        "title": "Hookcheck: Clear Diagnostics"
+      },
+      {
+        "command": "hookcheck.showSummary",
+        "title": "Hookcheck: Show Scan Summary"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "hookcheck.scanActiveFile",
+        "key": "ctrl+alt+h",
+        "mac": "cmd+alt+h",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Hookcheck",
+      "properties": {
+        "hookcheck.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Hookcheck security and repository hygiene diagnostics."
+        },
+        "hookcheck.scanOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically scan files when saved."
+        },
+        "hookcheck.preferCli": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use local hookcheck CLI when available on PATH; falls back to the built-in zero-dependency JS scanner."
+        },
+        "hookcheck.cliPath": {
+          "type": "string",
+          "default": "hookcheck",
+          "description": "Path to the optional local hookcheck CLI executable."
+        },
+        "hookcheck.maxFileSizeMB": {
+          "type": "number",
+          "default": 5,
+          "minimum": 0.5,
+          "description": "Maximum allowed file size in MB before raising a BLT-001 binary bloat warning."
+        },
+        "hookcheck.excludeDirs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "node_modules",
+            ".git",
+            "dist",
+            "build",
+            ".next",
+            "vendor",
+            "__pycache__",
+            ".venv",
+            "venv"
+          ],
+          "description": "Directory names skipped during workspace scans."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "node --check extension.js && node --check scanner.js"
+  }
+}

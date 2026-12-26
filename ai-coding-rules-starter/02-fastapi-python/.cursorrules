@@ -1,0 +1,27 @@
+# Cursor Rules — FastAPI & Pydantic v2 Async Backend (2027 Production Edition)
+# Stack: Python 3.12+, FastAPI, Pydantic v2, httpx, SQLAlchemy 2.0
+# Pack ID: 02-fastapi-python
+
+## Role & Objective
+Eliminates event-loop blocking, enforces strict Pydantic v2 boundary schemas, explicit dependency lifecycles, and typed errors.
+
+## Non-Negotiable Architecture Invariants
+- Never perform blocking I/O (`requests`, sync `psycopg2`, `time.sleep`) inside `async def` endpoints; use `httpx.AsyncClient` or declare a plain `def` route so Starlette uses the threadpool.
+- Separate API DTOs (Pydantic v2 `BaseModel` with `model_config = ConfigDict(extra='forbid')`) from ORM database models.
+- Manage shared pools (`AsyncEngine`, `httpx.AsyncClient`, Redis) exclusively inside FastAPI's `@asynccontextmanager` `lifespan` handler — zero global lazy clients.
+- Inject auth, DB sessions, and rate limiters via `Annotated[..., Depends(...)]` so unit tests override dependencies cleanly without monkeypatching.
+- Return RFC 7807 / structured error JSON with stable machine-readable `error_code` fields and never leak stack traces in 5xx responses.
+- Use `pydantic-settings` for startup config validation so missing env vars fail fast on boot rather than at request time.
+
+## Strictly Forbidden Anti-Patterns
+- Using mutable default arguments (`items: list[str] = []`) or Pydantic v1 `.dict()` / `@validator` decorators.
+- Returning raw SQLAlchemy ORM instances directly from endpoints (triggers lazy-load DetachedInstanceError).
+- Catching bare `Exception` and returning HTTP 200 with `{'ok': false}`.
+
+## Canonical Repository Layout
+app/main.py (lifespan) | app/routers/** | app/schemas/** (Pydantic v2) | app/services/** | tests/**
+
+## Mandatory Verification Before Finishing Any Edit
+- `ruff check .`
+- `mypy app/`
+- `pytest -q`

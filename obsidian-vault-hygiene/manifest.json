@@ -1,0 +1,11 @@
+{
+  "id": "vault-hygiene-audit",
+  "name": "Vault Hygiene Audit",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Audit broken wikilinks, orphaned notes, missing YAML frontmatter, and duplicate headings across your vault locally.",
+  "author": "Silent Directive LLC",
+  "authorUrl": "https://bm7-devplugins.pages.dev/",
+  "fundingUrl": "https://bm7-devplugins.pages.dev/#pro-packs",
+  "isDesktopOnly": false
+}
